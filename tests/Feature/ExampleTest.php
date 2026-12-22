@@ -2,11 +2,16 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\Service;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected $seed = true;
+
     /**
      * A basic test example.
      */
@@ -29,22 +34,19 @@ class ExampleTest extends TestCase
 
     public function test_catalog_has_twelve_services_and_eleven_calculator_options(): void
     {
-        $services = collect(config('pj_laundry.services'))
-            ->flatMap(fn (array $group): array => $group['services']);
+        $services = Service::query()->where('service_key', '!=', 'pickup')->get();
         $calculatorServices = $services->where('calculatable', true);
 
         $this->assertSame(12, $services->count() + 1);
         $this->assertSame(11, $calculatorServices->count());
-        $this->assertNotContains('pickup', $calculatorServices->pluck('id')->all());
+        $this->assertNotContains('pickup', $calculatorServices->pluck('service_key')->all());
     }
 
     public function test_large_carpet_is_a_calculator_option(): void
     {
-        $largeCarpet = collect(config('pj_laundry.services'))
-            ->flatMap(fn (array $group): array => $group['services'])
-            ->firstWhere('id', 'large-carpet');
+        $largeCarpet = Service::query()->where('service_key', 'large-carpet')->firstOrFail();
 
-        $this->assertTrue($largeCarpet['calculatable']);
+        $this->assertTrue($largeCarpet->calculatable);
     }
 
     public function test_supplied_logo_is_available_as_a_public_asset(): void

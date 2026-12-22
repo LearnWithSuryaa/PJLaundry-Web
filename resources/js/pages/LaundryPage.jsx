@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import { calculateLaundryTotal } from './calculator.js';
-import CalculatorSection from './components/CalculatorSection.jsx';
-import CareRulesSection from './components/CareRulesSection.jsx';
-import ContactFooter from './components/ContactFooter.jsx';
-import FaqSection from './components/FaqSection.jsx';
-import HeroSection from './components/HeroSection.jsx';
-import ProcessSection from './components/ProcessSection.jsx';
-import ServiceCatalogSection from './components/ServiceCatalogSection.jsx';
-import SiteHeader from './components/SiteHeader.jsx';
-import { formatPrice } from './money.js';
+import { calculateLaundryTotal } from '../lib/calculator.js';
+import CalculatorSection from '../components/CalculatorSection.jsx';
+import CareRulesSection from '../components/CareRulesSection.jsx';
+import ContactFooter from '../components/ContactFooter.jsx';
+import FaqSection from '../components/FaqSection.jsx';
+import HeroSection from '../components/HeroSection.jsx';
+import ProcessSection from '../components/ProcessSection.jsx';
+import ServiceCatalogSection from '../components/ServiceCatalogSection.jsx';
+import SiteHeader from '../components/SiteHeader.jsx';
+import { formatPrice } from '../lib/money.js';
 
 function quantitySettings(service) {
     if (service.quantity_type === 'weight') {

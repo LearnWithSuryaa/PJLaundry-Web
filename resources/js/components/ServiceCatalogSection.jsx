@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { formatPrice } from '../money.js';
+import { formatPrice } from '../lib/money.js';
 import FullScreenSection from './FullScreenSection.jsx';
 import ServiceDetailDialog from './ServiceDetailDialog.jsx';
 

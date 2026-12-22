@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     @viteReactRefresh
-    @vite('resources/js/entry.jsx')
+    @vite('resources/js/entries/landing.jsx')
 </head>
 <body>
     <div
@@ -23,5 +23,6 @@
     <div id="outlet-server-portal">
         @include('public.partials.outlet_section')
     </div>
+
 </body>
 </html>

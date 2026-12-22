@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Service;
 use Illuminate\Contracts\View\View;
 
 class LaundryController extends Controller
@@ -20,6 +21,31 @@ class LaundryController extends Controller
         $outletStats = $this->calculateOutletStats($outlets);
         $processedOutlets = $this->enrichOutletsWithStatus($outlets);
 
+        $services = Service::query()
+            ->where('is_active', true)
+            ->orderByRaw("CASE WHEN category = 'Layanan Kiloan' THEN 0 ELSE 1 END")
+            ->orderBy('category')
+            ->orderBy('name')
+            ->get();
+
+        $serviceGroups = $services
+            ->reject(fn (Service $service): bool => $service->service_key === 'pickup')
+            ->groupBy('category')
+            ->map(fn ($categoryServices, string $category): array => [
+                'category' => $category,
+                'services' => $categoryServices->map(fn (Service $service): array => $this->mapServiceForCatalog($service))->values()->all(),
+            ])
+            ->values()
+            ->all();
+
+        $pickupService = $services
+            ->firstWhere('service_key', 'pickup');
+
+        $profile['services'] = $serviceGroups;
+        $profile['pickup_service'] = $pickupService
+            ? $this->mapServiceForCatalog($pickupService)
+            : null;
+
         return view('public.landing', [
             'profile' => $profile,
             'businessName' => $businessName,
@@ -27,6 +53,24 @@ class LaundryController extends Controller
             'outlets' => $processedOutlets,
             'outletStats' => $outletStats,
         ]);
+    }
+
+    /**
+     * @return array{id: string, name: string, price: int, unit: string, quantity_type: string, estimate: string, details: string, features: array<int, string>, calculatable: bool}
+     */
+    private function mapServiceForCatalog(Service $service): array
+    {
+        return [
+            'id' => $service->service_key,
+            'name' => $service->name,
+            'price' => $service->price,
+            'unit' => $service->unit,
+            'quantity_type' => $service->quantity_type,
+            'estimate' => $service->estimate,
+            'details' => $service->description,
+            'features' => $service->features ?? [],
+            'calculatable' => $service->calculatable,
+        ];
     }
 
     /**
@@ -101,5 +145,50 @@ class LaundryController extends Controller
                 'is_operational' => false,
             ];
         }
+    }
+
+    /**
+     * Tampilkan halaman login (SPA React).
+     */
+    public function loginPage(): View
+    {
+        return view('public.login');
+    }
+
+    /**
+     * Tampilkan halaman pemesanan (SPA React, butuh login).
+     */
+    public function orderPage(): View
+    {
+        $profile = config('pj_laundry');
+        $outlets = (array) ($profile['outlets'] ?? []);
+        $processedOutlets = $this->enrichOutletsWithStatus($outlets);
+
+        $services = Service::query()
+            ->where('is_active', true)
+            ->orderByRaw("CASE WHEN category = 'Layanan Kiloan' THEN 0 ELSE 1 END")
+            ->orderBy('category')
+            ->orderBy('name')
+            ->get();
+
+        $serviceGroups = $services
+            ->reject(fn (Service $service): bool => $service->service_key === 'pickup')
+            ->groupBy('category')
+            ->map(fn ($categoryServices, string $category): array => [
+                'category' => $category,
+                'services' => $categoryServices->map(fn (Service $service): array => $this->mapServiceForCatalog($service))->values()->all(),
+            ])
+            ->values()
+            ->all();
+
+        $pickupService = $services->firstWhere('service_key', 'pickup');
+
+        $profile['services'] = $serviceGroups;
+        $profile['pickup_service'] = $pickupService
+            ? $this->mapServiceForCatalog($pickupService)
+            : null;
+        $profile['outlets'] = $processedOutlets;
+
+        return view('public.order', ['profile' => $profile]);
     }
 }

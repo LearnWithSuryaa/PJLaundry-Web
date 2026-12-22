@@ -147,12 +147,16 @@ function SiteHeader({ profile }) {
                     {/* Tombol Aksi & Menu Mobile Toggle */}
                     <div className="flex items-center gap-2 sm:gap-3">
                         <a
-                            className="site-header__action hidden min-h-10 items-center justify-center border-2 border-ink px-3 py-2 text-center text-sm font-bold text-ink no-underline transition focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-laundry-blue lg:inline-flex"
-                            href={profile.whatsapp_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            className="hidden min-h-10 items-center justify-center px-3 py-2 text-center text-sm font-semibold text-ink no-underline transition hover:text-[#276c98] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-laundry-blue lg:inline-flex"
+                            href="/login"
                         >
-                            Pesan via WhatsApp
+                            Masuk
+                        </a>
+                        <a
+                            className="site-header__action hidden min-h-10 items-center justify-center border-2 border-ink bg-ink px-3 py-2 text-center text-sm font-bold text-white no-underline transition hover:bg-ink/80 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-laundry-blue lg:inline-flex"
+                            href="/pesan"
+                        >
+                            Pesan Online
                         </a>
 
                         {/* Tombol Toggle Hamburger Mobile */}
@@ -223,13 +227,18 @@ function SiteHeader({ profile }) {
 
                         <div className="mt-4 border-t border-ink/15 pt-4">
                             <a
-                                className="site-header__action site-header__action--mobile flex min-h-12 w-full items-center justify-center px-4 py-3 text-center text-sm font-bold text-ink no-underline transition focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-laundry-blue"
-                                href={profile.whatsapp_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                className="site-header__action site-header__action--mobile flex min-h-12 w-full items-center justify-center border-2 border-ink bg-ink px-4 py-3 text-center text-sm font-bold text-white no-underline transition hover:bg-ink/80 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-laundry-blue"
+                                href="/pesan"
                                 onClick={handleNavClick}
                             >
-                                Pesan via WhatsApp
+                                Pesan Online
+                            </a>
+                            <a
+                                className="mt-2 flex min-h-11 w-full items-center justify-center px-4 py-2.5 text-center text-sm font-semibold text-ink no-underline transition hover:text-[#276c98] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-laundry-blue"
+                                href="/login"
+                                onClick={handleNavClick}
+                            >
+                                Masuk ke akun
                             </a>
                             {profile.hours?.length > 0 && (
                                 <div className="mt-3 text-center text-xs leading-relaxed text-muted">

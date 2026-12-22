@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { BedDouble, Footprints, Layers, Shirt, WashingMachine, Zap, Star } from 'lucide-react';
-import { formatPrice } from '../money.js';
+import { formatPrice } from '../lib/money.js';
 import FullScreenSection from './FullScreenSection.jsx';
 
 /* Ikon per layanan — dipilih berdasarkan relevansi konten, bukan dekorasi (R-04) */

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { BedDouble, Footprints, Layers, Shirt, Truck, WashingMachine, X } from 'lucide-react';
-import { formatPrice } from '../money.js';
+import { formatPrice } from '../lib/money.js';
 
 const serviceIcons = {
     regular: WashingMachine,

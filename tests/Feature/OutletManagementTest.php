@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\LaundryController;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class OutletManagementTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_homepage_serves_server_rendered_outlet_management_section(): void
     {
         $response = $this->get('/');

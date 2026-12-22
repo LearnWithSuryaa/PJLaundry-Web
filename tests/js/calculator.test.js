@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calculateLaundryTotal } from '../../resources/js/calculator.js';
+import { calculateLaundryTotal } from '../../resources/js/lib/calculator.js';
 
 const pickupService = { price: 5000 };
 

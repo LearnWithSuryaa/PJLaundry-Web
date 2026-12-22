@@ -6,7 +6,12 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/js/entry.jsx'],
+            input: [
+                'resources/js/entries/landing.jsx',
+                'resources/js/entries/login.jsx',
+                'resources/js/entries/order.jsx',
+                'resources/js/entries/welcome.js',
+            ],
             refresh: true,
         }),
         react(),

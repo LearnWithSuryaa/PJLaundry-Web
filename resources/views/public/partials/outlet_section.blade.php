@@ -102,17 +102,5 @@
                 </article>
             @endforeach
         </div>
-
-        {{-- Catatan Verifikasi Server-Side Processing untuk Demo Modul --}}
-        <footer class="outlet-server-badge">
-            <svg class="badge-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 16v-4"></path>
-                <path d="M12 8h.01"></path>
-            </svg>
-            <p>
-                <strong>Server-Side Processing Aktif:</strong> Halaman ini menggunakan PHP 8.4 untuk mendeklarasikan variabel array outlet, mengolah data statistik melalui fungsi logika, mengevaluasi status via kondisional, dan mencetak elemen HTML dinamis secara langsung ke browser.
-            </p>
-        </footer>
     </div>
 </section>
