@@ -228,7 +228,7 @@ function OrderPage({ profile, user, onLogout }) {
                         <button
                             type="button"
                             onClick={handleLogout}
-                            className="border border-ink/30 px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-peach focus-visible:outline-2 focus-visible:outline-laundry-blue"
+                            className="inline-flex min-h-11 items-center border border-ink/30 px-3.5 py-2 text-xs font-semibold text-ink transition hover:bg-peach focus-visible:outline-2 focus-visible:outline-laundry-blue"
                         >
                             Keluar
                         </button>
@@ -243,14 +243,14 @@ function OrderPage({ profile, user, onLogout }) {
                         <p className="mt-1 text-sm text-ink/70">Buat pesanan baru atau pantau cucian yang sedang berjalan.</p>
                         {orders.filter((order) => !['delivered', 'cancelled'].includes(order.status)).slice(0, 3).map((order) => (
                             <button key={order.id} type="button" onClick={() => setView('history')}
-                                className="mt-3 flex w-full justify-between gap-3 border-t border-ink/15 pt-3 text-left text-sm">
+                                className="mt-3 flex min-h-11 w-full flex-wrap items-center justify-between gap-2 border-t border-ink/15 pt-3 text-left text-sm">
                                 <strong>{order.order_number}</strong><span>{STATUS_LABEL[order.status] ?? order.status}</span>
                             </button>
                         ))}
                     </section>
                 )}
                 {/* Tab navigasi */}
-                <div className="mb-8 flex gap-2 border-b border-ink/15">
+                <div className="mb-8 flex flex-wrap gap-2 border-b border-ink/15">
                     {[
                         { key: 'new', label: 'Pesan Baru' },
                         { key: 'history', label: 'Riwayat Pesanan' },
@@ -259,7 +259,7 @@ function OrderPage({ profile, user, onLogout }) {
                             key={tab.key}
                             type="button"
                             onClick={() => setView(tab.key)}
-                            className={`px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-laundry-blue ${
+                            className={`min-h-11 px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-laundry-blue ${
                                 view === tab.key
                                     ? 'border-b-2 border-ink text-ink'
                                     : 'text-ink/50 hover:text-ink'
@@ -357,8 +357,8 @@ function OrderPage({ profile, user, onLogout }) {
                                                                                 toggleService(service)
                                                                             }
                                                                         />
-                                                                        <div className="flex-1">
-                                                                            <div className="flex items-baseline justify-between gap-2">
+                                                                        <div className="min-w-0 flex-1">
+                                                                            <div className="flex flex-wrap items-baseline justify-between gap-2">
                                                                                 <span className="text-sm font-semibold text-ink">
                                                                                     {service.name}
                                                                                 </span>
@@ -399,7 +399,7 @@ function OrderPage({ profile, user, onLogout }) {
                                                                                         e.target.value,
                                                                                     )
                                                                                 }
-                                                                                className="w-20 border border-ink/30 bg-white px-2 py-1 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-laundry-blue"
+                                                                                className="min-h-11 w-24 border border-ink/30 bg-white px-2.5 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-laundry-blue"
                                                                             />
                                                                             <span className="text-xs text-ink/50">
                                                                                 {cfg.unit}
@@ -427,8 +427,8 @@ function OrderPage({ profile, user, onLogout }) {
                                                             setPickupRequested(e.target.checked)
                                                         }
                                                     />
-                                                    <div className="flex-1">
-                                                        <div className="flex items-baseline justify-between gap-2">
+                                                    <div className="min-w-0 flex-1">
+                                                        <div className="flex flex-wrap items-baseline justify-between gap-2">
                                                             <span className="text-sm font-semibold text-ink">
                                                                 {pickupService.name}
                                                             </span>
@@ -520,7 +520,7 @@ function OrderPage({ profile, user, onLogout }) {
                                                         value={outlet}
                                                         required
                                                         onChange={(e) => setOutlet(e.target.value)}
-                                                        className="w-full border border-ink/25 bg-white px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-laundry-blue"
+                                                        className="min-h-11 w-full border border-ink/25 bg-white px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-laundry-blue"
                                                     >
                                                         <option value="" disabled>
                                                             -- Pilih outlet --
@@ -639,10 +639,10 @@ function OrderPage({ profile, user, onLogout }) {
                                     <ul className="mt-3 flex flex-col gap-1 text-sm text-ink/70">
                                         {(order.items ?? []).map((item, idx) => (
                                             <li key={idx} className="flex justify-between gap-2">
-                                                <span>
+                                                <span className="min-w-0">
                                                     {item.name} × {item.quantity} {item.unit}
                                                 </span>
-                                                <span className="font-semibold text-ink">
+                                                <span className="shrink-0 font-semibold text-ink">
                                                     {formatPrice(item.subtotal)}
                                                 </span>
                                             </li>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, ClipboardList, LayoutDashboard, Layers, LogOut, MapPin, Store, Users } from 'lucide-react';
+import { BarChart3, ClipboardList, LayoutDashboard, Layers, LogOut, MapPin, Menu, Store, Users, X } from 'lucide-react';
 import { formatPrice } from '../lib/money.js';
 import { csrfToken, formatWorkspaceDate, jakartaToday, paymentLabels, requestJson, workspaceUrl } from '../lib/workspace.js';
 import {
@@ -14,30 +14,45 @@ const adminNavigation = [
 const cashierNavigation = adminNavigation.filter(([key]) => ['dashboard', 'orders', 'reports'].includes(key));
 
 function Sidebar({ data }) {
+    const [menuOpen, setMenuOpen] = useState(false);
     const cashier = data.workspace === 'cashier';
     const link = (tab) => workspaceUrl(data.urls.workspace, { workspace: data.workspace, tab, outlet: data.outlet });
     return (
         <aside className="ws-sidebar">
-            <a className="ws-brand" href={link('dashboard')}>
-                <img src={data.logoUrl} alt="" width="42" height="42" />
-                <span><strong>PJ Laundry</strong><small>{cashier ? 'Operasional outlet' : 'Panel admin'}</small></span>
-            </a>
-            <nav className="ws-nav" aria-label="Navigasi dashboard">
-                {(cashier ? cashierNavigation : adminNavigation).map(([key, label, Icon]) => (
-                    <a key={key} href={link(key)} className={data.tab === key ? 'is-active' : ''} aria-current={data.tab === key ? 'page' : undefined}>
-                        <Icon size={19} aria-hidden="true" /> {label}
-                    </a>
-                ))}
-            </nav>
-            <div className="ws-sidebar__bottom">
-                <a href={workspaceUrl(data.urls.workspace, { workspace: cashier ? 'admin' : 'cashier', tab: 'dashboard' })}>
-                    <Store size={17} /> {cashier ? 'Kembali ke admin' : 'Operasional outlet'}
+            <div className="ws-sidebar__head">
+                <a className="ws-brand" href={link('dashboard')}>
+                    <img src={data.logoUrl} alt="" width="42" height="42" />
+                    <span><strong>PJ Laundry</strong><small>{cashier ? 'Operasional outlet' : 'Panel admin'}</small></span>
                 </a>
-                <a href={data.urls.home}>Lihat situs</a>
-                <form method="POST" action={data.urls.logout}>
-                    <input type="hidden" name="_token" value={csrfToken()} />
-                    <button type="submit"><LogOut size={17} /> Keluar</button>
-                </form>
+                <button
+                    type="button"
+                    className="ws-sidebar__toggle"
+                    aria-expanded={menuOpen}
+                    aria-controls="ws-sidebar-menu"
+                    onClick={() => setMenuOpen((open) => !open)}
+                >
+                    {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+                    <span>{menuOpen ? 'Tutup' : 'Menu'}</span>
+                </button>
+            </div>
+            <div id="ws-sidebar-menu" className={`ws-sidebar__menu${menuOpen ? ' is-open' : ''}`}>
+                <nav className="ws-nav" aria-label="Navigasi dashboard">
+                    {(cashier ? cashierNavigation : adminNavigation).map(([key, label, Icon]) => (
+                        <a key={key} href={link(key)} className={data.tab === key ? 'is-active' : ''} aria-current={data.tab === key ? 'page' : undefined}>
+                            <Icon size={19} aria-hidden="true" /> {label}
+                        </a>
+                    ))}
+                </nav>
+                <div className="ws-sidebar__bottom">
+                    <a href={workspaceUrl(data.urls.workspace, { workspace: cashier ? 'admin' : 'cashier', tab: 'dashboard' })}>
+                        <Store size={17} /> {cashier ? 'Kembali ke admin' : 'Operasional outlet'}
+                    </a>
+                    <a href={data.urls.home}>Lihat situs</a>
+                    <form method="POST" action={data.urls.logout}>
+                        <input type="hidden" name="_token" value={csrfToken()} />
+                        <button type="submit"><LogOut size={17} /> Keluar</button>
+                    </form>
+                </div>
             </div>
         </aside>
     );

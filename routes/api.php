@@ -6,8 +6,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     // Autentikasi (publik)
-    Route::post('auth/login', [AuthController::class, 'login'])->name('api.auth.login');
-    Route::post('auth/register', [AuthController::class, 'register'])->name('api.auth.register');
+    Route::post('auth/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1')
+        ->name('api.auth.login');
+    Route::post('auth/register', [AuthController::class, 'register'])
+        ->middleware('throttle:5,1')
+        ->name('api.auth.register');
 
     // Endpoint yang memerlukan JWT
     Route::middleware('auth:api')->group(function () {

@@ -2075,3 +2075,22 @@ summary:focus-visible {
         align-items: stretch;
     }
 }
+
+@media (max-width: 380px) {
+    .admin-topbar__inner {
+        padding: 0.65rem 1rem;
+    }
+
+    .admin-topbar__brand-text strong {
+        font-size: 0.95rem;
+    }
+
+    .admin-topbar__meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
