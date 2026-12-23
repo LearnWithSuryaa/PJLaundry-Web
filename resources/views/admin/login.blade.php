@@ -1,14 +1,25 @@
 <!doctype html>
 <html lang="id">
 <head>
+    @include('public.partials.favicon')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fff9d4">
     <meta name="description" content="Login ke panel admin PJ Laundry.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Masuk Admin | PJ Laundry</title>
-    @vite('resources/js/entries/landing.jsx')
+    @viteReactRefresh
+    @vite('resources/js/entries/staff-login.jsx')
 </head>
 <body>
+    <div id="pj-staff-login-root" data-config="{{ \Illuminate\Support\Js::encode([
+        'action' => route('admin.login.store'),
+        'home' => route('home'),
+        'logo' => asset('pj-laundry-logo.webp'),
+        'email' => old('email', ''),
+        'errors' => $errors->all(),
+    ]) }}">
     <main class="login-page flex min-h-screen items-center justify-center bg-butter px-4 py-12">
         <div class="login-card w-full max-w-sm border border-ink/15 bg-paper p-8 shadow-[6px_8px_0_0_rgba(35,52,65,0.08)]">
             <div class="mb-8 text-center">
@@ -102,5 +113,6 @@
             </p>
         </div>
     </main>
+    </div>
 </body>
 </html>

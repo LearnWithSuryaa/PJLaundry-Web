@@ -28,6 +28,11 @@ class ServiceController extends Controller
         $data['service_key'] = Str::slug($data['name']);
         $service = Service::create($data);
 
+        if ($request->input('workspace_return') === 'services') {
+            return redirect()->route('admin.orders.index', ['tab' => 'services'])
+                ->with('status', 'Layanan berhasil ditambahkan.');
+        }
+
         return redirect()->route('services.show', $service)
             ->with('status', 'Layanan berhasil ditambahkan.');
     }
@@ -46,13 +51,23 @@ class ServiceController extends Controller
     {
         $service->update($this->validatedData($request));
 
+        if ($request->input('workspace_return') === 'services') {
+            return redirect()->route('admin.orders.index', ['tab' => 'services'])
+                ->with('status', 'Layanan berhasil diperbarui.');
+        }
+
         return redirect()->route('services.show', $service)
             ->with('status', 'Layanan berhasil diperbarui.');
     }
 
-    public function destroy(Service $service): RedirectResponse
+    public function destroy(Request $request, Service $service): RedirectResponse
     {
         $service->delete();
+
+        if ($request->input('workspace_return') === 'services') {
+            return redirect()->route('admin.orders.index', ['tab' => 'services'])
+                ->with('status', 'Layanan berhasil dihapus.');
+        }
 
         return redirect()->route('services.index')
             ->with('status', 'Layanan berhasil dihapus.');

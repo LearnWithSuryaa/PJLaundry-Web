@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
+    @include('public.partials.favicon')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fff9d4">
@@ -29,7 +30,7 @@
                     </a>
                     <a
                         class="admin-topbar__link @if (request()->routeIs('services.*')) is-active @endif"
-                        href="{{ route('services.index') }}"
+                        href="{{ route('admin.orders.index', ['tab' => 'services']) }}"
                         @if (request()->routeIs('services.*')) aria-current="page" @endif
                     >
                         Layanan
