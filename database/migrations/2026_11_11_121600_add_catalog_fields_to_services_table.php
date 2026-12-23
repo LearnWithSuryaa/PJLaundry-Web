@@ -9,9 +9,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('services', function (Blueprint $table): void {
-            $table->string('service_key', 80)->nullable()->after('id');
-            $table->json('features')->nullable()->after('description');
-            $table->unique('service_key');
+            if (! Schema::hasColumn('services', 'service_key')) {
+                $table->string('service_key', 80)->nullable()->after('id');
+                $table->unique('service_key');
+            }
+            if (! Schema::hasColumn('services', 'features')) {
+                $table->json('features')->nullable()->after('description');
+            }
         });
     }
 

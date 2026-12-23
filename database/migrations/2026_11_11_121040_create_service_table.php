@@ -8,11 +8,35 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (! Schema::hasTable('services')) {
+            if (Schema::hasTable('programs')) {
+                Schema::rename('programs', 'services');
+            } else {
+                Schema::create('services', function (Blueprint $table): void {
+                    $table->id();
+                    $table->string('name');
+                    $table->text('description');
+                    $table->unsignedInteger('price');
+                    $table->string('unit', 20);
+                    $table->boolean('is_active')->default(true);
+                    $table->timestamps();
+                });
+            }
+        }
+
         Schema::table('services', function (Blueprint $table): void {
-            $table->string('category')->default('Layanan Umum')->after('name');
-            $table->string('quantity_type', 20)->default('piece')->after('unit');
-            $table->string('estimate', 50)->default('1-2 hari')->after('quantity_type');
-            $table->boolean('calculatable')->default(true)->after('estimate');
+            if (! Schema::hasColumn('services', 'category')) {
+                $table->string('category')->default('Layanan Umum')->after('name');
+            }
+            if (! Schema::hasColumn('services', 'quantity_type')) {
+                $table->string('quantity_type', 20)->default('piece')->after('unit');
+            }
+            if (! Schema::hasColumn('services', 'estimate')) {
+                $table->string('estimate', 50)->default('1-2 hari')->after('quantity_type');
+            }
+            if (! Schema::hasColumn('services', 'calculatable')) {
+                $table->boolean('calculatable')->default(true)->after('estimate');
+            }
         });
     }
 

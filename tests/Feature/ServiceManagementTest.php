@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Service;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -84,6 +85,8 @@ class ServiceManagementTest extends TestCase
 
     public function test_service_can_be_created_updated_and_deleted(): void
     {
+        $this->signInAsServiceManager();
+
         $payload = [
             'name' => 'Cuci Hemat',
             'category' => 'Layanan Kiloan',
@@ -114,9 +117,21 @@ class ServiceManagementTest extends TestCase
 
     public function test_service_creation_requires_valid_data(): void
     {
+        $this->signInAsServiceManager();
+
         $this->from(route('services.create'))
             ->post(route('services.store'), [])
             ->assertRedirect(route('services.create'))
             ->assertSessionHasErrors(['name', 'category', 'description', 'price', 'unit', 'quantity_type', 'estimate']);
+    }
+
+    private function signInAsServiceManager(): void
+    {
+        $this->actingAs(User::create([
+            'name' => 'Pengelola Layanan',
+            'email' => 'pengelola@example.test',
+            'password' => 'test-password',
+            'role' => 'admin',
+        ]));
     }
 }
