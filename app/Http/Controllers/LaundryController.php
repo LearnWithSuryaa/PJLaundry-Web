@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Service;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 
 class LaundryController extends Controller
 {
@@ -52,16 +54,58 @@ class LaundryController extends Controller
             'tagline' => $tagline,
             'outlets' => $processedOutlets,
             'outletStats' => $outletStats,
+            'canonicalUrl' => $this->publicBaseUrl().'/',
         ]);
     }
 
+    public function sitemap(): Response
+    {
+        $urls = [$this->publicBaseUrl().'/'];
+
+        foreach (Service::query()->where('is_active', true)->whereNotNull('service_key')->pluck('service_key') as $key) {
+            $urls[] = $this->publicBaseUrl().route('public.services.show', ['service' => $key], false);
+        }
+
+        $entries = implode('', array_map(fn (string $url): string => '<url><loc>'.e($url).'</loc></url>', $urls));
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'
+            .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$entries.'</urlset>';
+
+        return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    public function servicePage(Service $service): View
+    {
+        abort_unless($service->is_active, 404);
+
+        return view('public.service', [
+            'service' => $service,
+            'description' => Str::limit(strip_tags((string) $service->description), 155, ''),
+            'canonicalUrl' => $this->publicBaseUrl().route('public.services.show', $service->service_key, false),
+            'profile' => config('pj_laundry'),
+        ]);
+    }
+
+    public function robots(): Response
+    {
+        $sitemapUrl = $this->publicBaseUrl().'/sitemap.xml';
+        $content = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /login\nDisallow: /pesan\n\nSitemap: {$sitemapUrl}\n";
+
+        return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
+    private function publicBaseUrl(): string
+    {
+        return rtrim((string) config('app.url'), '/');
+    }
+
     /**
-     * @return array{id: string, name: string, price: int, unit: string, quantity_type: string, estimate: string, details: string, features: array<int, string>, calculatable: bool}
+     * @return array{id: ?string, url: ?string, name: string, price: int, unit: string, quantity_type: string, estimate: string, details: string, features: array<int, string>, calculatable: bool}
      */
     private function mapServiceForCatalog(Service $service): array
     {
         return [
             'id' => $service->service_key,
+            'url' => $service->service_key ? route('public.services.show', $service->service_key, false) : null,
             'name' => $service->name,
             'price' => $service->price,
             'unit' => $service->unit,

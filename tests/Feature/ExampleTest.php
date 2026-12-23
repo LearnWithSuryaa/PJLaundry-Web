@@ -54,6 +54,6 @@ class ExampleTest extends TestCase
         $response = $this->get(route('assets.pj-laundry-logo'));
 
         $response->assertOk()
-            ->assertHeader('content-type', 'image/png');
+            ->assertHeader('content-type', 'image/webp');
     }
 }

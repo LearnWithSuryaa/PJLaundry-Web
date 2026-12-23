@@ -8,9 +8,10 @@ $operatingHours = [
 ];
 
 return [
+    'timezone' => 'Asia/Jakarta',
     'name' => 'PJ Laundry',
     'tagline' => 'Serahkan cucian, lanjutkan harimu.',
-    'logo_url' => '/assets/pj-laundry-logo',
+    'logo_url' => '/pj-laundry-logo.webp',
     'whatsapp_url' => 'https://wa.me/6281232052919?text='.rawurlencode('Halo PJ Laundry, saya ingin memesan layanan laundry.'),
     'branches' => [
         'Bojonegoro Kota',

@@ -20,6 +20,24 @@ const STATUS_CLASS = {
     cancelled: 'bg-flag-red text-red-800',
 };
 
+const ORDER_STEPS = ['pending', 'confirmed', 'processing', 'ready', 'delivered'];
+
+function OrderTimeline({ status }) {
+    if (status === 'cancelled') return <p className="mt-3 text-sm font-semibold text-red-700">Pesanan dibatalkan.</p>;
+    const current = ORDER_STEPS.indexOf(status);
+    if (current < 0) return null;
+    return (
+        <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label="Progres pesanan">
+            {ORDER_STEPS.map((step, index) => (
+                <li key={step} aria-current={index === current ? 'step' : undefined}
+                    className={`border-t-2 pt-1 text-xs ${index <= current ? 'border-laundry-blue font-semibold text-ink' : 'border-ink/20 text-ink/50'}`}>
+                    {STATUS_LABEL[step]}
+                </li>
+            ))}
+        </ol>
+    );
+}
+
 /**
  * Halaman pemesanan laundry.
  * Menampilkan form pesan baru + riwayat pesanan pengguna.
@@ -68,9 +86,7 @@ function OrderPage({ profile, user, onLogout }) {
     }, [onLogout]);
 
     useEffect(() => {
-        if (view === 'history') {
-            fetchOrders();
-        }
+        fetchOrders();
     }, [view, fetchOrders]);
 
     // --- Form helpers ---
@@ -221,6 +237,18 @@ function OrderPage({ profile, user, onLogout }) {
             </header>
 
             <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+                {view === 'new' && submitState === 'idle' && (
+                    <section className="mb-6 border border-ink/20 bg-paper p-4 sm:p-5" aria-labelledby="customer-overview-title">
+                        <h2 id="customer-overview-title" className="font-display text-xl font-semibold">Halo, {user.name}</h2>
+                        <p className="mt-1 text-sm text-ink/70">Buat pesanan baru atau pantau cucian yang sedang berjalan.</p>
+                        {orders.filter((order) => !['delivered', 'cancelled'].includes(order.status)).slice(0, 3).map((order) => (
+                            <button key={order.id} type="button" onClick={() => setView('history')}
+                                className="mt-3 flex w-full justify-between gap-3 border-t border-ink/15 pt-3 text-left text-sm">
+                                <strong>{order.order_number}</strong><span>{STATUS_LABEL[order.status] ?? order.status}</span>
+                            </button>
+                        ))}
+                    </section>
+                )}
                 {/* Tab navigasi */}
                 <div className="mb-8 flex gap-2 border-b border-ink/15">
                     {[
@@ -635,6 +663,7 @@ function OrderPage({ profile, user, onLogout }) {
                                             {formatPrice(order.total_price)}
                                         </span>
                                     </div>
+                                    <OrderTimeline status={order.status} />
                                 </div>
                             ))}
                         </div>

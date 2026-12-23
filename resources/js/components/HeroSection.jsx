@@ -9,7 +9,7 @@ function HeroSection({ profile }) {
                         Laundry dekat rumah di Bojonegoro
                     </p>
                     <h1 className="hero-title max-w-2xl font-semibold">
-                        Cuci bersih,
+                        Laundry bersih,
                         <br />
                         <span className="text-[#276c98]">tanpa drama.</span>
                     </h1>
@@ -60,6 +60,10 @@ function HeroSection({ profile }) {
                             className="max-h-47.5 w-[70%] object-contain sm:max-h-56.25"
                             src={profile.logo_url}
                             alt="Logo PJ Laundry"
+                            width="512"
+                            height="459"
+                            fetchPriority="high"
+                            decoding="async"
                         />
                         <p className="hero-art__caption font-display text-center text-lg">
                             Dari kiloan sampai satuan

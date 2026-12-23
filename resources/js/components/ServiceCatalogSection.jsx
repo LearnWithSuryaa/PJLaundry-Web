@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { formatPrice } from '../lib/money.js';
 import FullScreenSection from './FullScreenSection.jsx';
-import ServiceDetailDialog from './ServiceDetailDialog.jsx';
+
+const ServiceDetailDialog = lazy(() => import('./ServiceDetailDialog.jsx'));
 
 function ServiceCard({ service, selected, pickupSelected, hasSelectedServices, onSelect, onTogglePickup, onShowDetails, whatsappUrl }) {
     const inquiryUrl = new URL(whatsappUrl);
@@ -10,7 +11,9 @@ function ServiceCard({ service, selected, pickupSelected, hasSelectedServices, o
     return (
         <article className={`flex h-full flex-col border p-10 transition duration-150 hover:-translate-y-1 hover:shadow-[5px_6px_0_0_#233441] ${selected ? 'border-ink bg-sky shadow-[4px_4px_0_0_#233441]' : 'border-ink/25 bg-paper'}`}>
             <div className="mb-4 flex items-start justify-between gap-3">
-                <h4 className="font-display text-xl leading-tight">{service.name}</h4>
+                <h4 className="font-display text-xl leading-tight">
+                    {service.url ? <a href={service.url}>{service.name}</a> : service.name}
+                </h4>
                 <span className="shrink-0 text-xs font-bold text-ink/65">{service.estimate}</span>
             </div>
             <p className="mb-4 text-sm leading-relaxed text-ink/75">{service.details}</p>
@@ -127,17 +130,21 @@ function ServiceCatalogSection({ profile, selectedServiceIds, hasSelectedService
                 </div>
 
             </div>
-            <ServiceDetailDialog
-                service={detail?.service ?? null}
-                category={detail?.category ?? ''}
-                profile={profile}
-                selected={detail?.service ? selectedServiceIds.includes(detail.service.id) : false}
-                pickupSelected={pickupSelected}
-                hasSelectedServices={hasSelectedServices}
-                onClose={() => setDetail(null)}
-                onSelectService={(service) => { onSelectService(service); setDetail(null); }}
-                onTogglePickup={() => { onTogglePickup(); setDetail(null); }}
-            />
+            {detail && (
+                <Suspense fallback={<p className="fixed bottom-4 right-4 z-50 bg-paper p-3 text-ink" role="status">Memuat detail layanan...</p>}>
+                    <ServiceDetailDialog
+                        service={detail.service}
+                        category={detail.category}
+                        profile={profile}
+                        selected={selectedServiceIds.includes(detail.service.id)}
+                        pickupSelected={pickupSelected}
+                        hasSelectedServices={hasSelectedServices}
+                        onClose={() => setDetail(null)}
+                        onSelectService={(service) => { onSelectService(service); setDetail(null); }}
+                        onTogglePickup={() => { onTogglePickup(); setDetail(null); }}
+                    />
+                </Suspense>
+            )}
         </FullScreenSection>
     );
 }
