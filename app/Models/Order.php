@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class Order extends Model
 {
@@ -30,6 +33,27 @@ class Order extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function payment(): HasOne
+    {
+        return $this->hasOne(Payment::class);
+    }
+
+    public function changeStatus(string $status): void
+    {
+        DB::transaction(function () use ($status): void {
+            $order = self::query()->lockForUpdate()->findOrFail($this->id);
+
+            if ($status === 'cancelled' && $order->payment()->exists()) {
+                throw ValidationException::withMessages([
+                    'status' => 'Pesanan yang sudah dibayar tidak dapat dibatalkan sebelum pengembalian dana dicatat.',
+                ]);
+            }
+
+            $order->update(['status' => $status]);
+            $this->status = $status;
+        });
     }
 
     /**

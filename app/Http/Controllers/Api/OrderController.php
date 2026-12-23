@@ -135,7 +135,9 @@ class OrderController extends Controller
             'status' => ['sometimes', 'required', 'string', 'in:pending,confirmed,processing,ready,delivered,cancelled'],
         ]);
 
-        $order->update($data);
+        if (isset($data['status'])) {
+            $order->changeStatus($data['status']);
+        }
 
         return response()->json([
             'message' => 'Pesanan berhasil diperbarui.',
